@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Human Performance Index — Sai Mistry</title>
+<meta name="description" content="A composite measure of human well-being across health, education, and infrastructure systems. Hun School Scholars Program, Economic Development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ===== PALETTE — academic editorial =====
+     Cream parchment base, deep evergreen for authority,
+     warm clay accent for emphasis. No tech-dark, no AI-purple. */
+  :root {
+    --paper:        #f4efe6;
+    --paper-warm:   #ebe3d3;
+    --paper-deep:   #e0d6c0;
+    --ink:          #1a1f1a;
+    --ink-soft:     #4a4f48;
+    --ink-mute:     #7a7d75;
+    --ink-faint:    #a09e95;
+    --evergreen:    #1d3a2e;
+    --evergreen-mid:#2d5444;
+    --evergreen-soft:#5a7a6c;
+    --clay:         #b04518;
+    --clay-soft:    #c97050;
+    --gold:         #9a7416;
+    --rule:         rgba(26,31,26,0.18);
+    --rule-soft:    rgba(26,31,26,0.08);
+    --rule-strong:  rgba(26,31,26,0.35);
+
+    /* Tier ramp — earth-toned, warm to cool */
+    --t-frontier:   #1d3a2e;  /* deep evergreen — peak */
+    --t-high:       #3a5a3a;  /* forest */
+    --t-advancing:  #6b7a3a;  /* olive */
+    --t-stabilizing:#9a7416;  /* gold */
+    --t-emerging:   #b04518;  /* clay */
+    --t-developing: #8a3416;  /* rust */
+    --t-survival:   #5a2412;  /* burnt */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
+    font-feature-settings: "ss01","cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* paper grain texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(26,31,26,0.025) 1px, transparent 0);
+    background-size: 3px 3px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============================================================
+     MASTHEAD — newspaper-style top bar
+     ============================================================ */
+  .masthead {
+    border-bottom: 1px solid var(--rule);
+    padding: 1.25rem 0;
+    background: var(--paper);
+  }
+  .masthead-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .masthead-brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+    color: var(--evergreen);
+  }
+  .masthead-brand em {
+    font-style: italic;
+    font-weight: 400;
+  }
+  .masthead-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+
+  /* ============================================================
+     HERO — editorial title block
+     ============================================================ */
+  .hero {
+    padding: 5rem 0 4rem;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--clay);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(3rem, 7vw, 5.8rem);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+    max-width: 12ch;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--evergreen);
+  }
+  .hero-deck {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 58ch;
+    margin-bottom: 2.5rem;
+    font-feature-settings: "ss01";
+  }
+  .hero-meta {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+    max-width: 800px;
+  }
+  .hero-meta-item {
+    flex: 1;
+    min-width: 140px;
+    padding-right: 1.5rem;
+    border-right: 1px solid var(--rule);
+  }
+  .hero-meta-item:last-child { border-right: none; padding-right: 0; }
+  .hero-meta-item:first-child { padding-left: 0; }
+  .hero-meta-item:not(:first-child) { padding-left: 1.5rem; }
+  .hero-meta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  .hero-meta-value {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* Section title block */
+  .section-tag {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .section-tag-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    font-size: 0.7rem;
+    color: var(--clay);
+    letter-spacing: 0.05em;
+  }
+  .section-tag-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: var(--ink);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .section-tag-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ============================================================
+     CALCULATOR
+     ============================================================ */
+  .calc-section { padding: 5rem 0; }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+  @media(max-width: 880px) {
+    .calc-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
+  /* ============================================================
+     INPUT PANEL
+     ============================================================ */
+  .input-panel { position: relative; }
+
+  .country-block {
+    border: 1px solid var(--rule);
+    background: var(--paper-warm);
+    padding: 1.5rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .flag-display {
+    font-size: 3rem;
+    line-height: 1;
+    width: 4rem;
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .flag-display.pop { animation: flagPop 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+  @keyframes flagPop {
+    0% { transform: scale(0.7); opacity: 0; }
+    60% { transform: scale(1.12); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .country-input-wrap label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  input[type="text"] {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule-strong);
+    padding: 0.4rem 0;
+    color: var(--ink);
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.25s;
+  }
+  input[type="text"]:focus { border-bottom-color: var(--evergreen); }
+  input[type="text"]::placeholder { color: var(--ink-faint); font-style: italic; }
+
+  /* Indicators table-style layout */
+  .indicators-list {
+    border-top: 1px solid var(--rule);
+  }
+  .indicator-row {
+    display: grid;
+    grid-template-columns: 1fr 130px;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .indicator-row:last-child { border-bottom: 1px solid var(--rule); }
+
+  .indicator-info {
+    min-width: 0;
+  }
+  .indicator-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.02rem;
+    color: var(--ink);
+    margin-bottom: 0.1rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+  .inverse-marker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    color: var(--clay);
+    background: rgba(176,69,24,0.1);
+    padding: 0.05rem 0.4rem;
+    border-radius: 2px;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+  .indicator-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+  input[type="number"] {
+    width: 100%;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 0.5rem 0.7rem;
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: 500;
+    outline: none;
+    text-align: right;
+    transition: border-color 0.2s, background 0.2s;
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"]:focus {
+    border-color: var(--evergreen);
+    background: var(--paper);
+  }
+  input[type="number"].filled {
+    border-color: var(--evergreen-mid);
+    color: var(--evergreen);
+  }
+
+  /* Progress meter */
+  .progress-block {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.5rem;
+  }
+  .progress-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+  .progress-count {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--evergreen);
+  }
+  .progress-track {
+    height: 2px;
+    background: var(--rule-soft);
+    overflow: hidden;
+    border-radius: 99px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--evergreen);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 99px;
+  }
+
+  /* ============================================================
+     RESULTS PANEL
+     ============================================================ */
+  .results-panel {
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  @media(max-width: 880px) { .results-panel { position: static; } }
+
+  /* HERO SCORE */
+  .score-hero {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 2.25rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .score-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--evergreen);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s;
+  }
+  .score-hero.computed::before { transform: scaleX(1); }
+  .score-country-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    min-height: 0.85rem;
+  }
+  .score-display {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .score-number {
+    font-family: 'Fraunces', serif;
+    font-size: 5.5rem;
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    transition: color 0.6s;
+    font-feature-settings: "tnum";
+  }
+  .score-number.animating { animation: scoreReveal 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+  @keyframes scoreReveal {
+    0% { transform: translateY(10px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  .score-of {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.4rem;
+    color: var(--ink-mute);
+  }
+  .score-caption {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+  }
+  .tier-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.85rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition: all 0.4s;
+  }
+  .tier-pill-icon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+  .tier-pill-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+
+  /* Strongest / Weakest grid */
+  .superlatives {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    margin-top: 1.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .superlative {
+    background: var(--paper);
+    padding: 1rem 1.25rem;
+  }
+  .superlative-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .superlative-value {
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .superlative-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-mute);
+    margin-top: 0.2rem;
+  }
+
+  /* ============================================================
+     BREAKDOWN — academic data table
+     ============================================================ */
+  .breakdown-panel {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+  .breakdown-header {
+    padding: 0.85rem 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr 80px 70px;
+    gap: 1rem;
+    align-items: center;
+  }
+  .bh-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+  .bh-label.right { text-align: right; }
+  .breakdown-row {
+    display: grid;
+    grid-template-columns: 1fr 80px 70px;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.7rem 1.5rem;
+    border-bottom: 1px solid var(--rule-soft);
+    transition: background 0.2s;
+  }
+  .breakdown-row:last-child { border-bottom: none; }
+  .breakdown-row:hover { background: var(--paper-warm); }
+  .br-name {
+    font-family: 'Fraunces', serif;
+    font-size: 0.92rem;
+    color: var(--ink);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .br-bar-mini {
+    height: 3px;
+    background: var(--rule-soft);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 0.35rem;
+  }
+  .br-bar-mini-fill {
+    height: 100%;
+    background: var(--evergreen);
+    border-radius: 99px;
+    transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s;
+    width: 0%;
+  }
+  .br-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    text-align: right;
+    color: var(--ink);
+    font-weight: 500;
+    transition: color 0.3s;
+    font-feature-settings: "tnum";
+  }
+  .br-wtd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    text-align: right;
+    color: var(--ink-mute);
+    font-feature-settings: "tnum";
+  }
+  .br-empty .br-score, .br-empty .br-wtd { color: var(--ink-faint); }
+  .br-name-stack { flex: 1; min-width: 0; }
+  .br-name-text { display: block; }
+
+  /* ============================================================
+     LADDER
+     ============================================================ */
+  .ladder-section {
+    padding: 5rem 0;
+    border-top: 1px solid var(--rule);
+    background: var(--paper-warm);
+    margin: 0 -2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .ladder-intro {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+  .ladder {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  @media(max-width: 800px) {
+    .ladder { grid-template-columns: 1fr; }
+    .ladder-rung { border-right: none !important; border-bottom: 1px solid var(--rule); }
+    .ladder-rung:last-child { border-bottom: none; }
+  }
+  .ladder-rung {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border-right: 1px solid var(--rule);
+    transition: background 0.4s, transform 0.3s;
+    position: relative;
+  }
+  .ladder-rung:last-child { border-right: none; }
+  .ladder-rung.active {
+    background: var(--evergreen);
+    color: var(--paper);
+  }
+  .ladder-rung.active .lr-range,
+  .ladder-rung.active .lr-name { color: var(--paper-warm); }
+  .ladder-rung.active::after {
+    content: '◆';
+    position: absolute;
+    top: 0.5rem;
+    right: 0.6rem;
+    font-size: 0.7rem;
+    color: var(--paper-warm);
+    opacity: 0.7;
+  }
+  .lr-range {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-mute);
+    margin-bottom: 0.6rem;
+  }
+  .lr-icon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 0.6rem;
+    display: block;
+    color: var(--evergreen);
+    transition: color 0.4s;
+  }
+  .ladder-rung.active .lr-icon { color: var(--paper); }
+  .lr-name {
+    font-family: 'Fraunces', serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  /* ============================================================
+     METHODOLOGY  — like a research paper
+     ============================================================ */
+  .method-section { padding: 5rem 0; border-top: 1px solid var(--rule); }
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    margin-bottom: 3rem;
+  }
+  @media(max-width: 760px) { .method-grid { grid-template-columns: repeat(2, 1fr); } }
+  .method-card {
+    background: var(--paper);
+    padding: 1.5rem 1.25rem;
+  }
+  .method-domain {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    color: var(--clay);
+    text-transform: uppercase;
+    margin-bottom: 0.85rem;
+  }
+  .method-weight {
+    font-family: 'Fraunces', serif;
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.85rem;
+    letter-spacing: -0.02em;
+  }
+  .method-indicators {
+    font-size: 0.83rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .method-indicators strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* Formula block */
+  .formula-block {
+    background: var(--evergreen);
+    color: var(--paper);
+    padding: 2rem 2.25rem;
+    border-radius: 2px;
+    margin-bottom: 3rem;
+  }
+  .formula-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    color: var(--paper-deep);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+  }
+  .formula-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .formula-line {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(244,239,230,0.12);
+  }
+  .formula-line:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  @media(max-width: 640px) {
+    .formula-line { grid-template-columns: 1fr; gap: 0.4rem; }
+  }
+  .formula-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--paper-deep);
+    font-weight: 400;
+  }
+  .formula-eq {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    color: var(--paper);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .formula-note {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(244,239,230,0.15);
+    font-size: 0.82rem;
+    color: var(--paper-deep);
+    opacity: 0.85;
+    line-height: 1.6;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    max-width: 65ch;
+  }
+
+  /* Reference data */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  .ref-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    text-align: left;
+    padding: 0.85rem 1rem 0.85rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 500;
+  }
+  .ref-table th.right { text-align: right; padding-right: 0; padding-left: 1rem; }
+  .ref-table td {
+    padding: 0.85rem 1rem 0.85rem 0;
+    border-bottom: 1px solid var(--rule-soft);
+    font-family: 'Fraunces', serif;
+    color: var(--ink);
+  }
+  .ref-table td:last-child { padding-right: 0; padding-left: 1rem; }
+  .ref-table td.right {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+  .ref-table td.flag-cell {
+    width: 40px;
+    font-size: 1.2rem;
+    padding-right: 0.6rem;
+  }
+  .ref-table tbody tr {
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .ref-table tbody tr:hover { background: var(--paper-warm); }
+  .ref-rung {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-mute);
+    background: var(--paper-warm);
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    margin-left: 0.5rem;
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  .footer {
+    border-top: 1px solid var(--rule);
+    padding: 3rem 0 4rem;
+    background: var(--paper-warm);
+    margin: 0 -2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  @media(max-width: 760px) { .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
+  .footer-col-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .footer-col-text {
+    font-family: 'Fraunces', serif;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+  .footer-bottom {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-bottom-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+
+  /* ============================================================
+     UTILITIES
+     ============================================================ */
+  .empty-state {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--ink-faint);
+  }
+
+  /* Reset button */
+  .reset-btn {
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 0.4rem 0.85rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .reset-btn:hover {
+    border-color: var(--clay);
+    color: var(--clay);
+  }
+
+  /* Quick-fill chips */
+  .quickfill {
+    margin-bottom: 1.5rem;
+  }
+  .quickfill-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .quickfill-chips {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .qf-chip {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 99px;
+    padding: 0.35rem 0.85rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .qf-chip:hover {
+    border-color: var(--evergreen);
+    color: var(--evergreen);
+    transform: translateY(-1px);
+  }
+  .qf-chip-flag { font-size: 0.95rem; }
+</style>
+</head>
+<body>
+
+<!-- ===== MASTHEAD ===== -->
+<header class="masthead">
+  <div class="container">
+    <div class="masthead-inner">
+      <div class="masthead-brand"><em>The</em> Human Performance Index</div>
+      <div class="masthead-meta">Hun School Scholars Program</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Economic Development &nbsp;·&nbsp; A Composite Measure</div>
+    <h1>Measuring what GDP <em>cannot.</em></h1>
+    <p class="hero-deck">Economists have long measured development through GDP, GNP, and Purchasing Power Parity. But these capture only economic output — not the systems that determine human well-being. The Human Performance Index combines eight indicators across health, education, and infrastructure to show how effectively a country's economic systems support its people.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Author</span>
+        <span class="hero-meta-value">Sai Mistry</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Course</span>
+        <span class="hero-meta-value">Economic Development</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Indicators</span>
+        <span class="hero-meta-value">8 across 4 domains</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Reference set</span>
+        <span class="hero-meta-value">7 countries</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CALCULATOR ===== -->
+<section class="calc-section">
+  <div class="container">
+    <div class="section-tag">
+      <span class="section-tag-num">01</span>
+      <span class="section-tag-name">The Calculator</span>
+      <span class="section-tag-rule"></span>
+    </div>
+
+    <div class="calc-grid">
+
+      <!-- ========== INPUT PANEL ========== -->
+      <div class="input-panel">
+
+        <!-- Quick-fill -->
+        <div class="quickfill">
+          <div class="quickfill-label">Quick-fill from reference set</div>
+          <div class="quickfill-chips" id="qf-chips"></div>
+        </div>
+
+        <!-- Country -->
+        <div class="country-block">
+          <div class="flag-display" id="flag-display">🌍</div>
+          <div class="country-input-wrap">
+            <label>Country</label>
+            <input type="text" id="country-name" placeholder="Enter country name" oninput="onCountryChange(this.value)">
+          </div>
+        </div>
+
+        <!-- Indicators -->
+        <div class="indicators-list" id="indicators-list"></div>
+
+        <!-- Progress -->
+        <div class="progress-block">
+          <div class="progress-label">
+            <span class="progress-text">Indicators entered</span>
+            <span class="progress-count" id="progress-count">0 of 8</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Reset -->
+        <div style="margin-top: 1.5rem; text-align: right;">
+          <button class="reset-btn" onclick="resetAll()">Clear all</button>
+        </div>
+      </div>
+
+      <!-- ========== RESULTS PANEL ========== -->
+      <div class="results-panel">
+
+        <div class="score-hero" id="score-hero">
+          <div class="score-country-line" id="score-country-line">Awaiting input</div>
+          <div class="score-display">
+            <span class="score-number" id="score-number">—</span>
+            <span class="score-of" id="score-of"></span>
+          </div>
+          <div class="score-caption" id="score-caption">Fill all eight indicators to compute the index.</div>
+          <div class="tier-pill" id="tier-pill" style="display:none;">
+            <span class="tier-pill-icon" id="tier-pill-icon">·</span>
+            <span class="tier-pill-text" id="tier-pill-text">—</span>
+          </div>
+
+          <div class="superlatives" id="superlatives" style="display:none;">
+            <div class="superlative">
+              <div class="superlative-label">Strongest System</div>
+              <div class="superlative-value" id="strongest-value">—</div>
+              <div class="superlative-score" id="strongest-score">—</div>
+            </div>
+            <div class="superlative">
+              <div class="superlative-label">Weakest System</div>
+              <div class="superlative-value" id="weakest-value">—</div>
+              <div class="superlative-score" id="weakest-score">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="breakdown-panel">
+          <div class="breakdown-header">
+            <span class="bh-label">Indicator</span>
+            <span class="bh-label right">Score</span>
+            <span class="bh-label right">Weighted</span>
+          </div>
+          <div id="breakdown-rows"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LADDER ===== -->
+<section class="ladder-section">
+  <div class="container">
+    <div class="section-tag">
+      <span class="section-tag-num">02</span>
+      <span class="section-tag-name">The Development Ladder</span>
+      <span class="section-tag-rule"></span>
+    </div>
+    <p class="ladder-intro">Scores are sorted into seven tiers. As economic systems strengthen, countries rise from survival-based conditions toward frontier performance.</p>
+    <div class="ladder" id="ladder"></div>
+  </div>
+</section>
+
+<!-- ===== METHODOLOGY ===== -->
+<section class="method-section">
+  <div class="container">
+    <div class="section-tag">
+      <span class="section-tag-num">03</span>
+      <span class="section-tag-name">Methodology</span>
+      <span class="section-tag-rule"></span>
+    </div>
+
+    <div class="method-grid">
+      <div class="method-card">
+        <div class="method-domain">Economic</div>
+        <div class="method-weight">10%</div>
+        <div class="method-indicators"><strong>GNI per Capita PPP</strong> — Gross National Income adjusted for purchasing power.</div>
+      </div>
+      <div class="method-card">
+        <div class="method-domain">Health</div>
+        <div class="method-weight">52.5%</div>
+        <div class="method-indicators"><strong>Life Expectancy</strong> 15%<br><strong>Infant Mortality</strong> 12.5%<br><strong>Maternal Mortality</strong> 12.5%<br><strong>DALY Rate</strong> 12.5%</div>
+      </div>
+      <div class="method-card">
+        <div class="method-domain">Education</div>
+        <div class="method-weight">12.5%</div>
+        <div class="method-indicators"><strong>Mean Years of Schooling</strong> — Average years of education for adults 25+.</div>
+      </div>
+      <div class="method-card">
+        <div class="method-domain">Infrastructure</div>
+        <div class="method-weight">25%</div>
+        <div class="method-indicators"><strong>Electricity Access</strong> 12.5%<br><strong>Internet Access</strong> 12.5%</div>
+      </div>
+    </div>
+
+    <div class="formula-block">
+      <div class="formula-eyebrow">How the Index is Calculated</div>
+      <div class="formula-text">
+        <div class="formula-line">
+          <span class="formula-label">Standard indicators</span>
+          <span class="formula-eq">Score = (Raw Value − Minimum) ÷ (Maximum − Minimum) × 100</span>
+        </div>
+        <div class="formula-line">
+          <span class="formula-label">Inverse indicators</span>
+          <span class="formula-eq">Score = (Maximum − Raw Value) ÷ (Maximum − Minimum) × 100</span>
+        </div>
+        <div class="formula-line">
+          <span class="formula-label">Final HPI</span>
+          <span class="formula-eq">Sum of (each Score × its Weight)</span>
+        </div>
+      </div>
+      <div class="formula-note">Each indicator score is bounded between 0 and 100. Inverse indicators (where lower values are better, like infant mortality) flip the formula so a low raw value still produces a high score. Benchmarks are the observed minimum and maximum from the seven-country reference set.</div>
+    </div>
+
+    <h3 style="font-family: 'Fraunces', serif; font-weight: 500; font-size: 1.4rem; margin-bottom: 1rem; color: var(--ink);">Reference set</h3>
+    <p style="font-family: 'Fraunces', serif; color: var(--ink-soft); margin-bottom: 1.5rem; max-width: 60ch;">Click any country to load its data into the calculator above.</p>
+
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Country</th>
+          <th>Tier</th>
+          <th class="right">HPI</th>
+        </tr>
+      </thead>
+      <tbody id="ref-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-col-label">About</div>
+        <div class="footer-col-text">A composite measure built for the Hun School Scholars Program — Economic Development, exploring whether economic output translates into human well-being.</div>
+      </div>
+      <div>
+        <div class="footer-col-label">Data Sources</div>
+        <div class="footer-col-text">World Bank · UNDP Human Development Report · WHO Global Health Observatory · UNICEF · ITU · IHME</div>
+      </div>
+      <div>
+        <div class="footer-col-label">Acknowledgments</div>
+        <div class="footer-col-text">Mr. Hart, Economic Development. The Hun School Scholars Program advisors.</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-text">© Sai Mistry · The Hun School of Princeton</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// DATA — exact values from the spreadsheet
+// ============================================================
+const INDICATORS = [
+  { key:'gni',  label:'GNI per Capita PPP',     unit:'USD (PPP)',        weight:0.10,  inverse:false, min:712,   max:65565,  decimals:0,  placeholder:'46026' },
+  { key:'le',   label:'Life Expectancy',        unit:'years',            weight:0.15,  inverse:false, min:62.0,  max:84.0,   decimals:1,  placeholder:'84.0'  },
+  { key:'im',   label:'Infant Mortality',       unit:'per 1,000 births', weight:0.125, inverse:true,  min:2.1,   max:30.9,   decimals:1,  placeholder:'2.1'   },
+  { key:'mm',   label:'Maternal Mortality',     unit:'per 100k births',  weight:0.125, inverse:true,  min:8,     max:530,    decimals:0,  placeholder:'8'     },
+  { key:'sch',  label:'Mean Yrs of Schooling',  unit:'years',            weight:0.125, inverse:false, min:3.3,   max:13.6,   decimals:1,  placeholder:'12.6'  },
+  { key:'el',   label:'Electricity Access',     unit:'% of population',  weight:0.125, inverse:false, min:11.6,  max:100.0,  decimals:1,  placeholder:'100'   },
+  { key:'inet', label:'Internet Access',        unit:'% of individuals', weight:0.125, inverse:false, min:8.6,   max:97.9,   decimals:1,  placeholder:'97.9'  },
+  { key:'daly', label:'DALY Rate',              unit:'per 100,000',      weight:0.125, inverse:true,  min:18724, max:63415,  decimals:0,  placeholder:'18724' },
+];
+
+// Tier definitions — earth-toned palette
+// Icons: progressively filled blocks (▁ → ▇) — visually encode the ladder rising
+const TIERS = [
+  { min:95, max:100, icon:'▇', label:'Frontier / Elite Systems',   color:'#1d3a2e', desc:'Peak human performance systems.' },
+  { min:85, max:95,  icon:'▆', label:'High-Performance Systems',   color:'#3a5a3a', desc:'Advanced, high-output systems.' },
+  { min:70, max:85,  icon:'▅', label:'Advancing Systems',          color:'#6b7a3a', desc:'Strong systems with minor gaps.' },
+  { min:60, max:70,  icon:'▄', label:'Stabilizing Systems',        color:'#9a7416', desc:'Functional but uneven coverage.' },
+  { min:40, max:60,  icon:'▃', label:'Emerging Systems',           color:'#b04518', desc:'Basic systems in development.' },
+  { min:20, max:40,  icon:'▂', label:'Developing Systems',         color:'#8a3416', desc:'Fragile infrastructure, low access.' },
+  { min:0,  max:20,  icon:'▁', label:'Survival-Based Systems',     color:'#5a2412', desc:'Critical gaps in basic needs.' },
+];
+
+// Reference set — exact data from blueprint
+const REFERENCE = [
+  { name:'Burundi',       flag:'🇧🇮', rung:'-3', data:{gni:712,   le:62.0, im:27.8, mm:494, sch:3.3,  el:11.6,  inet:8.6,  daly:63415} },
+  { name:'Kenya',         flag:'🇰🇪', rung:'-2', data:{gni:4808,  le:62.1, im:30.9, mm:530, sch:7.7,  el:75.0,  inet:35.0, daly:48930} },
+  { name:'India',         flag:'🇮🇳', rung:'-1', data:{gni:6951,  le:67.7, im:24.2, mm:103, sch:6.6,  el:99.7,  inet:70.0, daly:41208} },
+  { name:'Indonesia',     flag:'🇮🇩', rung:'0',  data:{gni:12046, le:68.3, im:15.1, mm:173, sch:8.6,  el:98.5,  inet:72.8, daly:36120} },
+  { name:'Brazil',        flag:'🇧🇷', rung:'+1', data:{gni:14616, le:73.4, im:11.0, mm:72,  sch:8.3,  el:99.8,  inet:84.5, daly:33401} },
+  { name:'United States', flag:'🇺🇸', rung:'+3', data:{gni:65565, le:78.2, im:5.0,  mm:21,  sch:13.6, el:100.0, inet:94.7, daly:28631} },
+  { name:'South Korea',   flag:'🇰🇷', rung:'+2', data:{gni:46026, le:84.0, im:2.1,  mm:8,   sch:12.6, el:100.0, inet:97.9, daly:18724} },
+];
+
+// Flag lookup
+const FLAGS = {
+  'AFGHANISTAN':'🇦🇫',
+  'ALBANIA':'🇦🇱',
+  'ALGERIA':'🇩🇿',
+  'ANDORRA':'🇦🇩',
+  'ANGOLA':'🇦🇴',
+  'ANTIGUA AND BARBUDA':'🇦🇬',
+  'ANTIGUA':'🇦🇬',
+  'BARBUDA':'🇦🇬',
+  'ARGENTINA':'🇦🇷',
+  'ARMENIA':'🇦🇲',
+  'AUSTRALIA':'🇦🇺',
+  'AUSTRIA':'🇦🇹',
+  'AZERBAIJAN':'🇦🇿',
+  'BAHAMAS':'🇧🇸',
+  'THE BAHAMAS':'🇧🇸',
+  'BAHRAIN':'🇧🇭',
+  'BANGLADESH':'🇧🇩',
+  'BARBADOS':'🇧🇧',
+  'BELARUS':'🇧🇾',
+  'BELGIUM':'🇧🇪',
+  'BELIZE':'🇧🇿',
+  'BENIN':'🇧🇯',
+  'BHUTAN':'🇧🇹',
+  'BOLIVIA':'🇧🇴',
+  'BOSNIA AND HERZEGOVINA':'🇧🇦',
+  'BOSNIA':'🇧🇦',
+  'BOTSWANA':'🇧🇼',
+  'BRAZIL':'🇧🇷',
+  'BRUNEI':'🇧🇳',
+  'BRUNEI DARUSSALAM':'🇧🇳',
+  'BULGARIA':'🇧🇬',
+  'BURKINA FASO':'🇧🇫',
+  'BURUNDI':'🇧🇮',
+  'CAPE VERDE':'🇨🇻',
+  'CABO VERDE':'🇨🇻',
+  'CAMBODIA':'🇰🇭',
+  'CAMEROON':'🇨🇲',
+  'CANADA':'🇨🇦',
+  'CENTRAL AFRICAN REPUBLIC':'🇨🇫',
+  'CAR':'🇨🇫',
+  'CHAD':'🇹🇩',
+  'CHILE':'🇨🇱',
+  'CHINA':'🇨🇳',
+  'PEOPLE\'S REPUBLIC OF CHINA':'🇨🇳',
+  'PRC':'🇨🇳',
+  'MAINLAND CHINA':'🇨🇳',
+  'COLOMBIA':'🇨🇴',
+  'COMOROS':'🇰🇲',
+  'CONGO':'🇨🇬',
+  'REPUBLIC OF THE CONGO':'🇨🇬',
+  'CONGO BRAZZAVILLE':'🇨🇬',
+  'DEMOCRATIC REPUBLIC OF THE CONGO':'🇨🇩',
+  'DRC':'🇨🇩',
+  'DR CONGO':'🇨🇩',
+  'CONGO KINSHASA':'🇨🇩',
+  'ZAIRE':'🇨🇩',
+  'COSTA RICA':'🇨🇷',
+  'COTE D\'IVOIRE':'🇨🇮',
+  'IVORY COAST':'🇨🇮',
+  'CÔTE D\'IVOIRE':'🇨🇮',
+  'CROATIA':'🇭🇷',
+  'CUBA':'🇨🇺',
+  'CYPRUS':'🇨🇾',
+  'CZECH REPUBLIC':'🇨🇿',
+  'CZECHIA':'🇨🇿',
+  'DENMARK':'🇩🇰',
+  'DJIBOUTI':'🇩🇯',
+  'DOMINICA':'🇩🇲',
+  'DOMINICAN REPUBLIC':'🇩🇴',
+  'ECUADOR':'🇪🇨',
+  'EGYPT':'🇪🇬',
+  'EL SALVADOR':'🇸🇻',
+  'EQUATORIAL GUINEA':'🇬🇶',
+  'ERITREA':'🇪🇷',
+  'ESTONIA':'🇪🇪',
+  'ESWATINI':'🇸🇿',
+  'SWAZILAND':'🇸🇿',
+  'ETHIOPIA':'🇪🇹',
+  'FIJI':'🇫🇯',
+  'FINLAND':'🇫🇮',
+  'FRANCE':'🇫🇷',
+  'GABON':'🇬🇦',
+  'GAMBIA':'🇬🇲',
+  'THE GAMBIA':'🇬🇲',
+  'GEORGIA':'🇬🇪',
+  'GERMANY':'🇩🇪',
+  'GHANA':'🇬🇭',
+  'GREECE':'🇬🇷',
+  'GRENADA':'🇬🇩',
+  'GUATEMALA':'🇬🇹',
+  'GUINEA':'🇬🇳',
+  'GUINEA-BISSAU':'🇬🇼',
+  'GUYANA':'🇬🇾',
+  'HAITI':'🇭🇹',
+  'HONDURAS':'🇭🇳',
+  'HUNGARY':'🇭🇺',
+  'ICELAND':'🇮🇸',
+  'INDIA':'🇮🇳',
+  'INDONESIA':'🇮🇩',
+  'IRAN':'🇮🇷',
+  'IRAQ':'🇮🇶',
+  'IRELAND':'🇮🇪',
+  'ISRAEL':'🇮🇱',
+  'ITALY':'🇮🇹',
+  'JAMAICA':'🇯🇲',
+  'JAPAN':'🇯🇵',
+  'JORDAN':'🇯🇴',
+  'KAZAKHSTAN':'🇰🇿',
+  'KENYA':'🇰🇪',
+  'KIRIBATI':'🇰🇮',
+  'NORTH KOREA':'🇰🇵',
+  'DPRK':'🇰🇵',
+  'DEMOCRATIC PEOPLE\'S REPUBLIC OF KOREA':'🇰🇵',
+  'SOUTH KOREA':'🇰🇷',
+  'KOREA':'🇰🇷',
+  'REPUBLIC OF KOREA':'🇰🇷',
+  'ROK':'🇰🇷',
+  'KUWAIT':'🇰🇼',
+  'KYRGYZSTAN':'🇰🇬',
+  'LAOS':'🇱🇦',
+  'LATVIA':'🇱🇻',
+  'LEBANON':'🇱🇧',
+  'LESOTHO':'🇱🇸',
+  'LIBERIA':'🇱🇷',
+  'LIBYA':'🇱🇾',
+  'LIECHTENSTEIN':'🇱🇮',
+  'LITHUANIA':'🇱🇹',
+  'LUXEMBOURG':'🇱🇺',
+  'MADAGASCAR':'🇲🇬',
+  'MALAWI':'🇲🇼',
+  'MALAYSIA':'🇲🇾',
+  'MALDIVES':'🇲🇻',
+  'MALI':'🇲🇱',
+  'MALTA':'🇲🇹',
+  'MARSHALL ISLANDS':'🇲🇭',
+  'MAURITANIA':'🇲🇷',
+  'MAURITIUS':'🇲🇺',
+  'MEXICO':'🇲🇽',
+  'MICRONESIA':'🇫🇲',
+  'MOLDOVA':'🇲🇩',
+  'MONACO':'🇲🇨',
+  'MONGOLIA':'🇲🇳',
+  'MONTENEGRO':'🇲🇪',
+  'MOROCCO':'🇲🇦',
+  'MOZAMBIQUE':'🇲🇿',
+  'MYANMAR':'🇲🇲',
+  'BURMA':'🇲🇲',
+  'NAMIBIA':'🇳🇦',
+  'NAURU':'🇳🇷',
+  'NEPAL':'🇳🇵',
+  'NETHERLANDS':'🇳🇱',
+  'THE NETHERLANDS':'🇳🇱',
+  'HOLLAND':'🇳🇱',
+  'NEW ZEALAND':'🇳🇿',
+  'NICARAGUA':'🇳🇮',
+  'NIGER':'🇳🇪',
+  'NIGERIA':'🇳🇬',
+  'NORTH MACEDONIA':'🇲🇰',
+  'MACEDONIA':'🇲🇰',
+  'NORWAY':'🇳🇴',
+  'OMAN':'🇴🇲',
+  'PAKISTAN':'🇵🇰',
+  'PALAU':'🇵🇼',
+  'PALESTINE':'🇵🇸',
+  'STATE OF PALESTINE':'🇵🇸',
+  'PANAMA':'🇵🇦',
+  'PAPUA NEW GUINEA':'🇵🇬',
+  'PARAGUAY':'🇵🇾',
+  'PERU':'🇵🇪',
+  'PHILIPPINES':'🇵🇭',
+  'THE PHILIPPINES':'🇵🇭',
+  'POLAND':'🇵🇱',
+  'PORTUGAL':'🇵🇹',
+  'QATAR':'🇶🇦',
+  'ROMANIA':'🇷🇴',
+  'RUSSIA':'🇷🇺',
+  'RUSSIAN FEDERATION':'🇷🇺',
+  'RWANDA':'🇷🇼',
+  'SAINT KITTS AND NEVIS':'🇰🇳',
+  'ST KITTS AND NEVIS':'🇰🇳',
+  'SAINT LUCIA':'🇱🇨',
+  'ST LUCIA':'🇱🇨',
+  'SAINT VINCENT AND THE GRENADINES':'🇻🇨',
+  'ST VINCENT':'🇻🇨',
+  'SAMOA':'🇼🇸',
+  'SAN MARINO':'🇸🇲',
+  'SAO TOME AND PRINCIPE':'🇸🇹',
+  'SÃO TOMÉ AND PRÍNCIPE':'🇸🇹',
+  'SAUDI ARABIA':'🇸🇦',
+  'SENEGAL':'🇸🇳',
+  'SERBIA':'🇷🇸',
+  'SEYCHELLES':'🇸🇨',
+  'SIERRA LEONE':'🇸🇱',
+  'SINGAPORE':'🇸🇬',
+  'SLOVAKIA':'🇸🇰',
+  'SLOVENIA':'🇸🇮',
+  'SOLOMON ISLANDS':'🇸🇧',
+  'SOMALIA':'🇸🇴',
+  'SOUTH AFRICA':'🇿🇦',
+  'SOUTH SUDAN':'🇸🇸',
+  'SPAIN':'🇪🇸',
+  'SRI LANKA':'🇱🇰',
+  'SUDAN':'🇸🇩',
+  'SURINAME':'🇸🇷',
+  'SWEDEN':'🇸🇪',
+  'SWITZERLAND':'🇨🇭',
+  'SYRIA':'🇸🇾',
+  'SYRIAN ARAB REPUBLIC':'🇸🇾',
+  'TAIWAN':'🇹🇼',
+  'REPUBLIC OF CHINA':'🇹🇼',
+  'ROC':'🇹🇼',
+  'TAJIKISTAN':'🇹🇯',
+  'TANZANIA':'🇹🇿',
+  'THAILAND':'🇹🇭',
+  'TIMOR-LESTE':'🇹🇱',
+  'EAST TIMOR':'🇹🇱',
+  'TOGO':'🇹🇬',
+  'TONGA':'🇹🇴',
+  'TRINIDAD AND TOBAGO':'🇹🇹',
+  'TRINIDAD':'🇹🇹',
+  'TUNISIA':'🇹🇳',
+  'TURKEY':'🇹🇷',
+  'TÜRKIYE':'🇹🇷',
+  'TURKMENISTAN':'🇹🇲',
+  'TUVALU':'🇹🇻',
+  'UGANDA':'🇺🇬',
+  'UKRAINE':'🇺🇦',
+  'UNITED ARAB EMIRATES':'🇦🇪',
+  'UAE':'🇦🇪',
+  'EMIRATES':'🇦🇪',
+  'UNITED KINGDOM':'🇬🇧',
+  'UK':'🇬🇧',
+  'BRITAIN':'🇬🇧',
+  'GREAT BRITAIN':'🇬🇧',
+  'ENGLAND':'🇬🇧',
+  'UNITED STATES':'🇺🇸',
+  'UNITED STATES OF AMERICA':'🇺🇸',
+  'USA':'🇺🇸',
+  'US':'🇺🇸',
+  'AMERICA':'🇺🇸',
+  'U.S.':'🇺🇸',
+  'U.S.A.':'🇺🇸',
+  'URUGUAY':'🇺🇾',
+  'UZBEKISTAN':'🇺🇿',
+  'VANUATU':'🇻🇺',
+  'VATICAN CITY':'🇻🇦',
+  'VATICAN':'🇻🇦',
+  'HOLY SEE':'🇻🇦',
+  'VENEZUELA':'🇻🇪',
+  'VIETNAM':'🇻🇳',
+  'VIET NAM':'🇻🇳',
+  'YEMEN':'🇾🇪',
+  'ZAMBIA':'🇿🇲',
+  'ZIMBABWE':'🇿🇼',
+  'HONG KONG':'🇭🇰',
+  'MACAU':'🇲🇴',
+  'MACAO':'🇲🇴',
+  'PUERTO RICO':'🇵🇷',
+  'GREENLAND':'🇬🇱',
+  'KOSOVO':'🇽🇰',
+};
+
+// ============================================================
+// STATE
+// ============================================================
+const state = { country:'', values:{} };
+
+// ============================================================
+// HELPERS
+// ============================================================
+function getFlag(name) {
+  if (!name) return '🌍';
+  const key = name.toUpperCase().trim();
+  return FLAGS[key] || '🌍';
+}
+
+function getTier(score) {
+  for (const t of TIERS) {
+    if (score >= t.min) return t;
+  }
+  return TIERS[TIERS.length - 1];
+}
+
+function normalize(ind, raw) {
+  if (typeof raw !== 'number' || isNaN(raw)) return null;
+  const { min, max, inverse } = ind;
+  let n = inverse ? (max - raw) / (max - min) * 100 : (raw - min) / (max - min) * 100;
+  return Math.max(0, Math.min(100, n));
+}
+
+function fmt(n, decimals=1) {
+  if (n === null || n === undefined || isNaN(n)) return '—';
+  return n.toFixed(decimals);
+}
+
+// ============================================================
+// BUILD UI
+// ============================================================
+function buildIndicators() {
+  const container = document.getElementById('indicators-list');
+  container.innerHTML = INDICATORS.map(ind => `
+    <div class="indicator-row">
+      <div class="indicator-info">
+        <div class="indicator-name">
+          ${ind.label}
+          ${ind.inverse ? '<span class="inverse-marker">Inverse</span>' : ''}
+        </div>
+        <div class="indicator-meta">${(ind.weight*100).toFixed(1)}% · ${ind.unit}</div>
+      </div>
+      <input type="number" id="inp-${ind.key}" placeholder="${ind.placeholder}" step="any"
+        oninput="onValueChange('${ind.key}', this.value)">
+    </div>
+  `).join('');
+}
+
+function buildBreakdown() {
+  const container = document.getElementById('breakdown-rows');
+  container.innerHTML = INDICATORS.map(ind => `
+    <div class="breakdown-row br-empty" id="brow-${ind.key}">
+      <div class="br-name-stack">
+        <span class="br-name-text">${ind.label}${ind.inverse ? ' <span style="font-family:JetBrains Mono;font-size:0.6rem;color:var(--clay)">↓</span>' : ''}</span>
+        <div class="br-bar-mini"><div class="br-bar-mini-fill" id="brbar-${ind.key}"></div></div>
+      </div>
+      <div class="br-score" id="bscore-${ind.key}">—</div>
+      <div class="br-wtd" id="bwtd-${ind.key}">—</div>
+    </div>
+  `).join('');
+}
+
+function buildLadder() {
+  const ladder = document.getElementById('ladder');
+  // Display from low to high (left to right)
+  const ordered = [...TIERS].reverse();
+  ladder.innerHTML = ordered.map(t => `
+    <div class="ladder-rung" id="rung-${t.min}">
+      <div class="lr-range">${t.min}–${t.max === 100 ? 100 : t.max}</div>
+      <div class="lr-icon">${t.icon}</div>
+      <div class="lr-name">${t.label}</div>
+    </div>
+  `).join('');
+}
+
+function buildQuickfill() {
+  const container = document.getElementById('qf-chips');
+  container.innerHTML = REFERENCE.map(r => `
+    <button class="qf-chip" onclick="loadReference('${r.name}')">
+      <span class="qf-chip-flag">${r.flag}</span>${r.name}
+    </button>
+  `).join('');
+}
+
+function buildReferenceTable() {
+  const tbody = document.getElementById('ref-tbody');
+  // Compute HPI for each reference country
+  const withScores = REFERENCE.map(r => {
+    let total = 0;
+    INDICATORS.forEach(ind => {
+      total += normalize(ind, r.data[ind.key]) * ind.weight;
+    });
+    return { ...r, hpi: Math.round(total * 10) / 10 };
+  }).sort((a, b) => b.hpi - a.hpi);
+
+  tbody.innerHTML = withScores.map(r => {
+    const tier = getTier(r.hpi);
+    return `
+      <tr onclick="loadReference('${r.name}')">
+        <td class="flag-cell">${r.flag}</td>
+        <td>${r.name}<span class="ref-rung">Rung ${r.rung}</span></td>
+        <td><span style="color:${tier.color}; font-family:Fraunces; font-style:italic;">${tier.label.replace(' Systems','')}</span></td>
+        <td class="right">${r.hpi.toFixed(1)}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// ============================================================
+// EVENT HANDLERS
+// ============================================================
+function onCountryChange(val) {
+  state.country = val;
+  const el = document.getElementById('flag-display');
+  el.textContent = getFlag(val);
+  el.classList.remove('pop');
+  void el.offsetWidth;
+  el.classList.add('pop');
+  calculate();
+}
+
+function onValueChange(key, val) {
+  const parsed = parseFloat(val);
+  const inp = document.getElementById(`inp-${key}`);
+  if (!isNaN(parsed) && val.trim() !== '') {
+    state.values[key] = parsed;
+    inp.classList.add('filled');
+  } else {
+    delete state.values[key];
+    inp.classList.remove('filled');
+  }
+  calculate();
+}
+
+function loadReference(countryName) {
+  const ref = REFERENCE.find(r => r.name === countryName);
+  if (!ref) return;
+  document.getElementById('country-name').value = ref.name;
+  onCountryChange(ref.name);
+  INDICATORS.forEach(ind => {
+    const val = ref.data[ind.key];
+    const inp = document.getElementById(`inp-${ind.key}`);
+    inp.value = val;
+    onValueChange(ind.key, String(val));
+  });
+  // Smooth scroll to results
+  document.querySelector('.calc-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetAll() {
+  state.country = '';
+  state.values = {};
+  document.getElementById('country-name').value = '';
+  document.getElementById('flag-display').textContent = '🌍';
+  INDICATORS.forEach(ind => {
+    const inp = document.getElementById(`inp-${ind.key}`);
+    inp.value = '';
+    inp.classList.remove('filled');
+  });
+  calculate();
+}
+
+// ============================================================
+// CALCULATE
+// ============================================================
+function calculate() {
+  const filledCount = INDICATORS.filter(ind => state.values[ind.key] !== undefined).length;
+  document.getElementById('progress-count').textContent = `${filledCount} of 8`;
+  document.getElementById('progress-fill').style.width = `${filledCount/8*100}%`;
+
+  // Update each breakdown row
+  let norms = {};
+  INDICATORS.forEach(ind => {
+    const raw = state.values[ind.key];
+    const row = document.getElementById(`brow-${ind.key}`);
+    const scoreEl = document.getElementById(`bscore-${ind.key}`);
+    const wtdEl = document.getElementById(`bwtd-${ind.key}`);
+    const barEl = document.getElementById(`brbar-${ind.key}`);
+
+    if (raw !== undefined) {
+      const norm = normalize(ind, raw);
+      norms[ind.key] = norm;
+      const wtd = norm * ind.weight;
+      scoreEl.textContent = norm.toFixed(1);
+      wtdEl.textContent = wtd.toFixed(2);
+      const tier = getTier(norm);
+      scoreEl.style.color = tier.color;
+      barEl.style.width = `${norm}%`;
+      barEl.style.background = tier.color;
+      row.classList.remove('br-empty');
+    } else {
+      norms[ind.key] = null;
+      scoreEl.textContent = '—';
+      wtdEl.textContent = '—';
+      scoreEl.style.color = '';
+      barEl.style.width = '0%';
+      barEl.style.background = '';
+      row.classList.add('br-empty');
+    }
+  });
+
+  // Country line
+  const countryDisplay = state.country
+    ? `${getFlag(state.country) !== '🌍' ? getFlag(state.country) + ' ' : ''}${state.country}`.trim()
+    : 'Awaiting input';
+  document.getElementById('score-country-line').textContent = countryDisplay.toUpperCase();
+
+  const hero = document.getElementById('score-hero');
+  const scoreNum = document.getElementById('score-number');
+  const scoreOf = document.getElementById('score-of');
+  const scoreCap = document.getElementById('score-caption');
+  const tierPill = document.getElementById('tier-pill');
+  const tierIcon = document.getElementById('tier-pill-icon');
+  const tierText = document.getElementById('tier-pill-text');
+  const supers = document.getElementById('superlatives');
+
+  if (filledCount < 8) {
+    hero.classList.remove('computed');
+    scoreNum.textContent = '—';
+    scoreNum.style.color = '';
+    scoreOf.textContent = '';
+    scoreCap.textContent = filledCount === 0
+      ? 'Fill all eight indicators to compute the index.'
+      : `${8 - filledCount} more indicator${8-filledCount===1?'':'s'} to compute the index.`;
+    tierPill.style.display = 'none';
+    supers.style.display = 'none';
+    resetLadder();
+    return;
+  }
+
+  // Compute HPI
+  const total = INDICATORS.reduce((sum, ind) => sum + normalize(ind, state.values[ind.key]) * ind.weight, 0);
+  const hpi = Math.round(total * 10) / 10;
+  const tier = getTier(hpi);
+
+  scoreNum.classList.remove('animating');
+  void scoreNum.offsetWidth;
+  scoreNum.classList.add('animating');
+  scoreNum.textContent = hpi.toFixed(1);
+  scoreNum.style.color = tier.color;
+  scoreOf.textContent = '/ 100';
+  scoreCap.textContent = tier.desc;
+
+  hero.classList.add('computed');
+  hero.style.borderTopColor = tier.color;
+  // Update top accent bar via custom property
+  document.querySelector('#score-hero').style.setProperty('--accent', tier.color);
+  // Apply via inline style on the ::before is tricky, so we use a real DOM approach:
+  // The CSS already animates ::before — just update its color via inline style is not possible
+  // Use a real element instead — already set via .computed::before
+  // Actually we need to override the static color. Use CSS custom property on the element:
+  hero.style.setProperty('--accent-color', tier.color);
+
+  // Tier pill
+  tierPill.style.display = 'inline-flex';
+  tierIcon.textContent = tier.icon;
+  tierIcon.style.color = tier.color;
+  tierText.textContent = tier.label;
+  tierPill.style.borderColor = tier.color;
+  tierPill.style.color = tier.color;
+
+  // Strongest / weakest
+  const ranked = INDICATORS.map(ind => ({
+    label: ind.label,
+    norm: norms[ind.key]
+  })).sort((a, b) => b.norm - a.norm);
+  const s = ranked[0], w = ranked[ranked.length - 1];
+  document.getElementById('strongest-value').textContent = s.label;
+  document.getElementById('strongest-score').textContent = `${s.norm.toFixed(1)} of 100`;
+  document.getElementById('weakest-value').textContent = w.label;
+  document.getElementById('weakest-score').textContent = `${w.norm.toFixed(1)} of 100`;
+  supers.style.display = 'grid';
+
+  // Highlight ladder
+  resetLadder();
+  const rung = document.getElementById(`rung-${tier.min}`);
+  if (rung) {
+    rung.classList.add('active');
+    rung.style.background = tier.color;
+  }
+}
+
+function resetLadder() {
+  document.querySelectorAll('.ladder-rung').forEach(r => {
+    r.classList.remove('active');
+    r.style.background = '';
+  });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+buildIndicators();
+buildBreakdown();
+buildLadder();
+buildQuickfill();
+buildReferenceTable();
+calculate();
+</script>
+
+<!-- Override the score-hero ::before color via JS-set custom property -->
+<style>
+  #score-hero.computed::before {
+    background: var(--accent-color, var(--evergreen));
+  }
+</style>
+
+</body>
+</html>
